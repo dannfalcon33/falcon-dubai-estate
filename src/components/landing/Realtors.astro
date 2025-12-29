@@ -1,0 +1,47 @@
+---
+const realtors = [
+    {
+        name: "Alexander Al-Rashid",
+        role: "Senior Broker",
+        image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=2574&auto=format&fit=crop"
+    },
+    {
+        name: "Sarah Jenkins",
+        role: "Luxury Consultant",
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=2576&auto=format&fit=crop"
+    },
+     {
+        name: "David Chen",
+        role: "Investment Specialist",
+        image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2670&auto=format&fit=crop"
+    }
+];
+---
+
+<section class="py-24 bg-gray-900 border-t border-gray-800">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-4">Elite <span class="text-yellow-500">Advisors</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Our team of dedicated professionals provides unparalleled service and market expertise.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {realtors.map(agent => (
+                <div class="text-center group">
+                    <div class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-2 border-yellow-500/30 group-hover:border-yellow-500 transition-colors duration-300">
+                        <img 
+                            src={agent.image} 
+                            alt={agent.name} 
+                            class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
+                        />
+                    </div>
+                    <h3 class="text-xl font-bold text-white">{agent.name}</h3>
+                    <p class="text-yellow-500 text-sm tracking-widest uppercase mt-1 mb-4">{agent.role}</p>
+                    <button onclick="window.openContactModal('Contacto Agente: ${agent.name}')" class="text-gray-400 hover:text-white text-sm border-b border-transparent hover:border-yellow-500 transition-all">
+                        Contact Agent
+                    </button>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

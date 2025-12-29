@@ -1,0 +1,68 @@
+---
+export const prerender = false;
+import Layout from '../layouts/Layout.astro';
+import { actions } from 'astro:actions';
+
+// Si ya tiene sesión, lo mandamos al dashboard directo
+if (Astro.cookies.has('falcon_session_id')) {
+  return Astro.redirect('/dashboard');
+}
+
+const result = Astro.getActionResult(actions.login);
+
+if (result && !result.error) {
+  return Astro.redirect('/dashboard');
+}
+---
+
+<Layout title="Acceso Admin | Falcon Studio">
+  <div class="flex items-center justify-center h-screen bg-gray-950 text-white">
+    <div class="w-full max-w-md p-8 space-y-6 bg-gray-900 rounded-xl border border-gray-800 shadow-2xl">
+      
+      <div class="text-center">
+        <h1 class="text-3xl font-bold text-yellow-500">Falcon Studio</h1>
+        <p class="text-gray-400 mt-2">Acceso Administrativo</p>
+      </div>
+
+      <form method="POST" action={actions.login} class="space-y-4">
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-300">Usuario</label>
+          <input 
+            type="text" 
+            name="username" 
+            id="username" 
+            required 
+            class="w-full mt-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:outline-none text-white transition-all"
+            placeholder="admin"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-300">Contraseña</label>
+          <input 
+            type="password" 
+            name="password" 
+            id="password" 
+            required 
+            class="w-full mt-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:outline-none text-white transition-all"
+            placeholder="••••••••"
+          />
+        </div>
+
+        {result?.error && (
+          <p class="text-red-500 text-sm text-center font-medium bg-red-900/20 py-2 rounded">
+            ⛔ {result.error.message || "Acceso denegado"}
+          </p>
+        )}
+
+        <button 
+          type="submit" 
+          class="w-full py-2 px-4 bg-yellow-600 hover:bg-yellow-500 text-black font-bold rounded-lg transition-colors shadow-lg shadow-yellow-600/20"
+        >
+          Entrar al Sistema
+        </button>
+      </form>
+
+    </div>
+  </div>
+</Layout>

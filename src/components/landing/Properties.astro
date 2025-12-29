@@ -1,0 +1,82 @@
+---
+const properties = [
+    {
+        id: 1,
+        title: "Palm Jumeirah Villa",
+        location: "Palm Jumeirah",
+        price: "AED 45,000,000",
+        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2671&auto=format&fit=crop",
+        beds: 6,
+        baths: 7,
+        area: "8,500 sqft"
+    },
+    {
+        id: 2,
+        title: "Downtown Penthouse",
+        location: "Downtown Dubai",
+        price: "AED 32,000,000",
+        image: "https://images.unsplash.com/photo-1565402170291-8491f14678db?q=80&w=2617&auto=format&fit=crop",
+        beds: 4,
+        baths: 5,
+        area: "5,200 sqft"
+    },
+    {
+        id: 3,
+        title: "Emirates Hills Mansion",
+        location: "Emirates Hills",
+        price: "AED 85,000,000",
+        image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2670&auto=format&fit=crop",
+        beds: 7,
+        baths: 9,
+        area: "15,000 sqft"
+    }
+];
+---
+
+<section id="properties" class="py-24 bg-black text-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-serif font-bold mb-4">Featured <span class="text-yellow-500">Masterpieces</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Selected from the most prestigious addresses in Dubai, representing the epitome of architectural excellence.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {properties.map(prop => (
+                <div class="group relative bg-gray-900 rounded-xl overflow-hidden shadow-2xl hover:shadow-yellow-500/10 transition-all duration-500">
+                    <div class="relative h-80 overflow-hidden">
+                        <img 
+                            src={prop.image} 
+                            alt={prop.title} 
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-yellow-600 text-black text-xs font-bold px-2 py-1 rounded uppercase tracking-wider mb-1 inline-block">Exclusive</span>
+                            <h3 class="text-xl font-bold">{prop.title}</h3>
+                            <p class="text-gray-300 text-sm">{prop.location}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="text-2xl font-serif text-yellow-500">{prop.price}</span>
+                        </div>
+                        
+                        <div class="flex justify-between text-gray-400 text-sm border-t border-gray-800 pt-4 mb-6">
+                            <span>{prop.beds} Beds</span>
+                            <span>{prop.baths} Baths</span>
+                            <span>{prop.area}</span>
+                        </div>
+
+                        <button 
+                            onclick={`window.openContactModal('Interés: ${prop.title} (${prop.location})')`}
+                            class="w-full py-3 bg-white/5 hover:bg-yellow-600 hover:text-black border border-gray-700 hover:border-yellow-600 rounded-lg transition-all duration-300 uppercase tracking-widest text-xs font-bold"
+                        >
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
